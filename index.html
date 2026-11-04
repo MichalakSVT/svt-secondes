@@ -46,6 +46,18 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.005em}
 .ch-head{border-top:3px solid var(--c);padding-top:12px;margin-bottom:14px}
 .ch-head .kicker{margin-bottom:2px}
 .ch-head h2{margin:0;font-size:clamp(1.2rem,1.2vw + .9rem,1.45rem);line-height:1.3}
+/* Chapitre repliable + pastille « Nouveau » */
+button.ch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;cursor:pointer;font:inherit;color:inherit}
+button.ch-head .kicker,button.ch-head .ch-h{display:block}
+button.ch-head .ch-h{font-family:var(--serif);font-weight:700;letter-spacing:-.005em;font-size:clamp(1.2rem,1.2vw + .9rem,1.45rem);line-height:1.3}
+.ch-act{flex:none;margin-top:2px;font-size:.82rem;font-weight:600;color:var(--c-ink);background:var(--c-soft);border:1px solid var(--c-mid);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.ch-act::after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s var(--ease)}
+.chapter:not(.closed) .ch-act::after{transform:translateY(1px) rotate(-135deg)}
+.chapter.closed{margin-bottom:16px}
+.chapter.closed .parts{display:none}
+.chapter.closed .ch-head{margin-bottom:0}
+.badge-new{display:inline-block;vertical-align:middle;margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--c);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.5}
+@media (max-width:420px){.ch-act{padding:6px 10px;font-size:.78rem}}
 .parts{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 .part{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;transition:border-color .25s,transform .25s var(--ease),box-shadow .25s}
 .part .pid{grid-row:span 3;font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--c);line-height:1.2;min-width:30px}
@@ -1009,6 +1021,93 @@ var NIVEAUX = [
    ]
   }
   ]
+ },
+ {
+  num: 2,
+  nouveau: true,
+  titre: "Le métabolisme des cellules",
+  parties: [
+  /* ================================================================ 2a */
+  {
+   id: "2a",
+   nouveau: true,
+   titre: "Les besoins nutritifs des cellules",
+   problematique: "À construire ensemble lors de la prochaine séance.",
+
+   activites: [
+    {
+     type: "Présentation", titre: "Présentation du chapitre 2",
+     resume: "<b>Pourquoi cette séance ?</b> Avant de commencer un nouveau chapitre, il faut savoir où l'on va et comment il s'accroche à ce que l'on a déjà vu.<br><br><b>Ce qu'on a fait.</b> On a situé le chapitre dans le programme : thème 1 « La Terre, la vie et l'organisation du vivant », séquence 1 « L'organisation fonctionnelle du vivant ». On a rappelé le chapitre 1 (un organisme pluricellulaire est un ensemble de cellules spécialisées qui coopèrent), puis découvert le titre du chapitre 2 : <b>Le métabolisme des cellules</b>. On a aussi appris que le chapitre s'appuiera sur deux êtres vivants formés d'une seule cellule : les chlorelles et les levures.<br><br><b>À quoi ça nous sert.</b> À garder un fil conducteur : le chapitre 1 s'intéressait à l'organisation des cellules, le chapitre 2 s'intéresse à la façon dont elles fonctionnent. La problématique sera construite ensemble à la séance suivante."
+    },
+    {
+     type: "Vidéo", titre: "L'histoire de Semmelweis (Vienne, 1846)",
+          resume: "<b>Pourquoi cette activité ?</b> Dans ce chapitre, on va devoir prévoir, tester, puis comparer. Il fallait donc comprendre ce qu'est une démarche scientifique, avec un exemple historique que l'on peut suivre sans connaissances particulières.<br><br><b>Ce qu'on a fait.</b> On a regardé une courte vidéo qui résume l'histoire d'Ignaz Semmelweis, médecin à l'hôpital général de Vienne en 1846. Il cherchait à comprendre pourquoi tant de mères mouraient de fièvre puerpérale après leur accouchement, et il a vérifié ses idées une par une, jusqu'à trouver ce qui faisait baisser la mortalité. On a ensuite fait le point sur la démarche scientifique (point méthode).<br><br><b>À quoi ça nous a servi.</b> À comprendre qu'une explication ne vaut que si on la teste, et qu'un test peut aussi montrer qu'une idée ne marche pas. Ce sont les réflexes que l'on réutilisera avec les chlorelles et les levures.",
+     conclusionTitre: "Ce qu'il faut retenir",
+     conclusion: "La démarche scientifique permet de répondre à une question en s'appuyant sur des faits (observations, mesures, expériences) et non sur des opinions. Une idée n'est acceptée que si elle a été testée."
+    },
+    {
+     type: "Fiche", titre: "Fiche de suivi : échanges des cellules avec le milieu",
+     resume: "<b>Pourquoi cette fiche ?</b> Elle accompagne tout le chapitre. Elle sert à réfléchir <i>avant</i> d'expérimenter, puis à comparer ce que l'on pensait avec ce que l'on observe.<br><br><b>Ce qu'on a fait.</b> On a découvert la fiche et rempli la colonne « Ce que je prévois ». Consigne : pour chaque organisme, représenter par des flèches les échanges de matière prévus entre la cellule et son milieu (ce qui entre, ce qui sort), puis justifier ses choix. Deux organismes sont à traiter : la chlorelle (<i>Chlorella vulgaris</i>, cellule d'environ 5 µm, qui vit dans les eaux douces) et la levure (<i>Saccharomyces cerevisiae</i>, cellule d'environ 5 µm, qui vit à la surface des fruits mûrs et sur l'écorce des arbres).<br><br><b>À quoi ça nous sert.</b> La colonne « Ce que montrent les TP » est à remplir plus tard, au fil des travaux pratiques. On compare alors ses prévisions avec les résultats, et on corrige si besoin. Se tromper n'est pas grave : c'est une étape normale de la démarche scientifique."
+    }
+   ],
+
+   essentiel: {
+    sections: [
+     {titre: "La démarche scientifique", blocs: [
+      "**La [[démarche scientifique]] permet de répondre à une question en s'appuyant sur des faits (observations, mesures, expériences) et non sur des opinions.** Une idée n'est acceptée que si elle a été testée.",
+      "Exemple : en 1846, à l'hôpital général de Vienne, le médecin Ignaz Semmelweis cherche pourquoi tant de mères meurent de [[fièvre puerpérale]]. Il teste plusieurs explications, jusqu'à trouver celle qui fait baisser la mortalité.",
+      {table: {legende: "Les étapes de la démarche, illustrées par le cas de Semmelweis", entetes: ["Étape", "Ce que l'on fait", "Chez Semmelweis"],
+       lignes: [
+        ["Constat", "On observe un phénomène et on se pose une question", "Beaucoup de mères meurent de fièvre puerpérale après l'accouchement. Pourquoi ?"],
+        ["Hypothèses", "On propose des explications possibles", "Plusieurs explications sont proposées, puis une hypothèse sur le rôle des mains des médecins."],
+        ["Tests", "On vérifie chaque idée", "Chaque explication est testée ; le lavage des mains est imposé aux médecins."],
+        ["Résultats", "On note ce que l'on observe", "La mortalité baisse nettement après le lavage des mains."],
+        ["Conclusion", "On compare l'hypothèse et les résultats", "Les résultats confirment l'hypothèse sur le rôle des mains."]
+       ]}},
+      {aside: "À retenir", texte: "Un test peut **écarter** une idée ou la **confirmer**. Une hypothèse est une réponse possible, pas une certitude."}
+     ]},
+     {titre: "Prévoir les échanges de la cellule avec son milieu", blocs: [
+      "**Une cellule vit dans un [[milieu]] avec lequel elle fait des [[échanges de matière|échange de matière]] : certaines substances entrent dans la cellule, d'autres en sortent.** La fiche de suivi du chapitre sert à prévoir ces échanges, puis à les comparer avec ce que montrent les TP.",
+      {table: {legende: "Les deux organismes étudiés dans le chapitre", entetes: ["Organisme", "Cellule", "Milieu de vie"],
+       lignes: [
+        ["Chlorelle", "*Chlorella vulgaris*, environ 5 µm", "Eaux douces (mares, étangs)"],
+        ["Levure", "*Saccharomyces cerevisiae*, environ 5 µm", "Surface des fruits mûrs, écorce des arbres"]
+       ]}}
+     ]}
+    ],
+    recap: [
+     {titre: "En résumé 2.a)", texte: "La démarche scientifique permet de répondre à une question en s'appuyant sur des faits (observations, mesures, expériences). Une idée n'est acceptée que si elle a été testée."},
+     {texte: "Un test permet d'écarter ou de confirmer une idée : l'histoire de Semmelweis le montre."},
+     {texte: "Dans ce chapitre, on prévoit puis on étudie les échanges de matière entre une cellule et son milieu, chez la chlorelle et chez la levure."}
+    ]
+   },
+
+   flashcards: [
+    ["Démarche scientifique", "Façon de répondre à une question à partir de faits : observations, mesures, expériences."],
+    ["Hypothèse", "Explication possible, proposée avant d'être testée."],
+    ["Milieu", "Ce qui entoure la cellule et avec quoi elle est en relation."],
+    ["Échange de matière", "Substances qui entrent dans la cellule ou qui en sortent."],
+    ["Chlorelle", "Être vivant formé d'une seule cellule, qui vit dans les eaux douces."],
+    ["Levure", "Champignon formé d'une seule cellule, qui vit sur les fruits mûrs et l'écorce des arbres."],
+    ["Fièvre puerpérale", "Infection grave qui touche les mères dans les jours qui suivent l'accouchement."]
+   ],
+
+   qcm: [
+    {n: 1, q: "Une démarche scientifique permet de répondre à une question à partir :", o: ["des avis de chacun", "de faits observés ou mesurés", "d'idées répétées souvent", "de l'avis du plus grand nombre"], r: 1, e: "On s'appuie sur des faits (observations, mesures, expériences), pas sur des opinions."},
+    {n: 1, q: "Une hypothèse est :", o: ["un résultat mesuré en expérience", "une question posée au départ", "une réponse possible, à tester", "une réponse certaine et prouvée"], r: 2, e: "Une hypothèse est une explication proposée avant d'être vérifiée."},
+    {n: 1, q: "Semmelweis cherchait à comprendre :", o: ["une infection des nouveau-nés", "une infection des jeunes mères", "une infection due aux moustiques", "une infection d'origine alimentaire"], r: 1, e: "Il étudiait la fièvre puerpérale, qui touche les mères après l'accouchement."},
+    {n: 1, q: "Chlorelles et levures sont :", o: ["des tissus végétaux", "des organismes unicellulaires", "des organes de plantes", "des molécules d'ADN"], r: 1, e: "Ce sont des êtres vivants formés d'une seule cellule."},
+    {n: 2, q: "Selon le point méthode, une idée est acceptée seulement si :", o: ["elle est très ancienne", "elle vient d'un grand savant", "elle paraît logique à tous", "elle a été vérifiée par des tests"], r: 3, e: "Une idée n'est acceptée que si elle a été testée."},
+    {n: 2, q: "Après le lavage des mains, la mortalité de la maladie baisse nettement. Que peut-on conclure ?", o: ["La maladie a disparu pour toujours", "Le lavage n'a aucun lien avec la mortalité", "Les résultats contredisent l'hypothèse", "Les résultats confirment l'hypothèse"], r: 3, e: "La baisse après le lavage des mains est cohérente avec l'hypothèse de Semmelweis."},
+    {n: 2, q: "Quelle était l'hypothèse de Semmelweis qui s'est révélée juste ?", o: ["Les lits de l'hôpital sont trop proches", "Les mains des médecins transmettent la maladie", "Les femmes enceintes arrivent trop tard", "Les draps sont mal rangés à l'hôpital"], r: 1, e: "Les résultats ont confirmé le rôle des mains des médecins."},
+    {n: 2, q: "Dans la fiche de suivi, la colonne « Ce que je prévois » se remplit :", o: ["avant les TP, à partir de ses idées", "après les TP, à partir des mesures", "avant les TP, en copiant le voisin", "après les TP, en copiant le cours"], r: 0, e: "On prévoit d'abord ; la colonne « Ce que montrent les TP » se remplit ensuite."},
+    {n: 2, q: "Dans la fiche de suivi, les flèches représentent :", o: ["les organes de la cellule", "les étapes d'une expérience", "les échanges entre cellule et milieu", "les noms des chercheurs"], r: 2, e: "On indique ce qui entre dans la cellule et ce qui en sort."},
+    {n: 3, q: "Un élève dit : « Je suis sûr de mon hypothèse, pas besoin de la tester. » Pourquoi est-ce contraire à la démarche scientifique ?", o: ["Une hypothèse doit d'abord être fausse", "Un élève ne peut pas faire d'hypothèse", "Une idée n'est acceptée que si elle est testée", "On ne teste que les idées des enseignants"], r: 2, e: "Seuls les faits (observations, mesures, expériences) permettent d'accepter une idée."},
+    {n: 3, q: "Après un TP, un élève voit que sa prévision était fausse. Que doit-il faire ?", o: ["Effacer sa prévision pour qu'on ne la voie pas", "Comparer sa prévision à ce que montre le TP", "Refaire le TP jusqu'à retrouver sa prévision", "Garder sa prévision, le TP s'est trompé"], r: 1, e: "Une prévision fausse n'est pas un échec : c'est en la comparant aux résultats qu'on corrige ses idées."},
+    {n: 3, q: "Pourquoi une hypothèse doit-elle pouvoir être testée ?", o: ["Pour la rendre plus difficile à contredire", "Pour éviter d'avoir à faire des mesures", "Pour qu'elle devienne forcément vraie", "Pour pouvoir la confirmer ou l'écarter"], r: 3, e: "Sans test possible, on ne peut ni la confirmer ni l'écarter."}
+   ]
+  }
+  ]
  }
  ]
 }
@@ -1137,7 +1236,7 @@ function tableHtml(t){
   h += '</tr></thead><tbody>';
   t.lignes.forEach(function(l){
     h += '<tr>';
-    l.forEach(function(x, i){ h += i === 0 ? '<th scope="row">' + x + '</th>' : '<td data-label="' + esc(String(t.entetes[i]).replace(/<[^>]+>/g, '')) + '">' + x + '</td>'; });
+    l.forEach(function(x, i){ h += i === 0 ? '<th scope="row">' + rich(x) + '</th>' : '<td data-label="' + esc(String(t.entetes[i]).replace(/<[^>]+>/g, '')) + '">' + rich(x) + '</td>'; });
     h += '</tr>';
   });
   return h + '</tbody></table></div>';
@@ -1231,14 +1330,18 @@ function renderNiveaux(){
   app.querySelectorAll('[data-n]').forEach(function(b){ b.onclick = function(){ S.niveau = NIVEAUX[+b.dataset.n]; go('home'); }; });
 }
 
+var CH_OUVERT = store('chap_ouvert') || {};
 function renderNiveau(){
   var n = S.niveau;
   var h = '<div class="view"><header class="home-head"><p class="kicker" style="color:var(--muted)">Sciences de la vie et de la Terre</p><h1>' + esc(n.nom) + '</h1><p class="lead">' + esc(n.intro || '') + '</p></header>'
     + '<div class="revise meth-card" id="methCard" role="button" tabindex="0" aria-label="Ouvrir les méthodes"><div><h3><mark class="hl-b">Méthodes</mark></h3><p>Apprendre à rédiger ses réponses, étape par étape.</p></div><span class="btn" aria-hidden="true">Ouvrir</span></div>';
-  n.chapitres.forEach(function(ch){
+  /* Par défaut, seul le dernier chapitre est déplié ; le choix de l'élève est mémorisé */
+  var chaps = n.chapitres.filter(function(ch){ return (ch.parties || []).filter(visible).length; });
+  var dernierCh = chaps[chaps.length - 1];
+  chaps.forEach(function(ch){
     var parts = (ch.parties || []).filter(visible);
-    if (!parts.length) return;
-    h += '<section class="chapter" style="' + colorVars(chapColor(ch)) + '"><div class="ch-head"><p class="kicker">Chapitre ' + ch.num + '</p><h2>' + esc(ch.titre) + '</h2></div><div class="parts">';
+    var ouvert = CH_OUVERT[ch.num] !== undefined ? !!CH_OUVERT[ch.num] : ch === dernierCh;
+    h += '<section class="chapter' + (ouvert ? '' : ' closed') + '" style="' + colorVars(chapColor(ch)) + '"><button type="button" class="ch-head" data-chtog="' + ch.num + '" data-np="' + parts.length + '" aria-expanded="' + ouvert + '"><span><span class="kicker">Chapitre ' + ch.num + (ch.nouveau ? '<span class="badge-new">Nouveau</span>' : '') + '</span><span class="ch-h">' + esc(ch.titre) + '</span></span><span class="ch-act">' + (ouvert ? 'Replier' : 'Afficher les ' + parts.length + ' parties') + '</span></button><div class="parts">';
     parts.forEach(function(p){
       h += '<button class="part" data-p="' + p.id + '"><span class="pid">' + esc(p.id) + '</span><h3>' + esc(p.titre) + '</h3><p class="pq">' + esc(p.problematique || '') + '</p><span class="go">Ouvrir le cours →</span></button>';
     });
@@ -1248,6 +1351,15 @@ function renderNiveau(){
     + '<div class="extras" style="' + colorVars(neutre()) + '"><div class="revise"><div><h3>Glossaire</h3><p>Tous les mots du cours, avec une recherche.</p></div><button class="btn" id="goG">Ouvrir</button></div></div></div>';
   app.innerHTML = h;
   $('goG').onclick = function(){ go('glossaire'); };
+  app.querySelectorAll('[data-chtog]').forEach(function(b){
+    b.onclick = function(){
+      var sec = b.closest('.chapter'), ouvre = sec.classList.contains('closed');
+      sec.classList.toggle('closed', !ouvre);
+      b.setAttribute('aria-expanded', ouvre ? 'true' : 'false');
+      b.querySelector('.ch-act').textContent = ouvre ? 'Replier' : 'Afficher les ' + b.dataset.np + ' parties';
+      CH_OUVERT[b.dataset.chtog] = ouvre; store('chap_ouvert', CH_OUVERT);
+    };
+  });
   $('methCard').onclick = function(){ go('methodes'); };
   $('methCard').onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go('methodes'); } };
   app.querySelectorAll('[data-p]').forEach(function(b){ b.onclick = function(){ var f = findPartie(b.dataset.p); go('partie', {partie: f.p, ch: f.ch, tab: 'essentiel'}); }; });
