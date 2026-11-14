@@ -152,6 +152,12 @@ button.ch-head .ch-h{font-family:var(--serif);font-weight:700;letter-spacing:-.0
 .recap .lab + p.rt{margin-top:4px}
 .recap p.rt + p{margin-top:4px}
 .facts{margin:0;padding-left:20px}
+.lesson .lst{margin:0 0 16px;padding-left:24px}
+.lesson .lst li{font-family:var(--serif);font-size:clamp(1.02rem,.3vw + .98rem,1.1rem);line-height:1.65;margin:6px 0;color:var(--ink)}
+.lesson h3.sous{margin:20px 0 8px;font-size:1.05rem;color:var(--c-ink)}
+.fig{margin:6px 0 4px;padding:10px 8px 8px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{margin:6px 6px 2px;font-size:.82rem;color:var(--muted);text-align:center}
 .facts li{font-family:var(--serif);font-size:.98rem;line-height:1.6;margin:3px 0}
 .aside .src{font-size:.8rem;color:var(--muted);margin-top:6px}
 .hint-line{font-size:.85rem;color:var(--muted);margin:0 0 20px}
@@ -496,7 +502,7 @@ html.th-sombre .meth-card{background:rgba(80,150,240,.14);border-color:rgba(96,1
 var OUVRIR_SUR = null;
 var AFFICHER_CORRECTIONS = true;
 /* HALLOWEEN : true = toiles et citrouilles affichées. Mettre false pour tout enlever. */
-var HALLOWEEN = true;
+var HALLOWEEN = false;
 
 /* Couleur de chaque chapitre : Chapitre 1 = 1re couleur, etc. */
 var COULEURS = ["#1f7a8c", "#bf5a2f", "#7a4fae", "#2f5fae", "#4f8a2f", "#a8435f"];
@@ -1056,23 +1062,12 @@ var NIVEAUX = [
      {titre: "La démarche scientifique", blocs: [
       "**La [[démarche scientifique]] permet de répondre à une question en s'appuyant sur des faits (observations, mesures, expériences) et non sur des opinions.** Une idée n'est acceptée que si elle a été testée.",
       "Exemple : en 1846, à l'hôpital général de Vienne, le médecin Ignaz Semmelweis cherche pourquoi tant de mères meurent de [[fièvre puerpérale]]. Il teste plusieurs explications, jusqu'à trouver celle qui fait baisser la mortalité.",
-      {table: {legende: "Les étapes de la démarche, illustrées par le cas de Semmelweis", entetes: ["Étape", "Ce que l'on fait", "Chez Semmelweis"],
-       lignes: [
-        ["Constat", "On observe un phénomène et on se pose une question", "Beaucoup de mères meurent de fièvre puerpérale après l'accouchement. Pourquoi ?"],
-        ["Hypothèses", "On propose des explications possibles", "Plusieurs explications sont proposées, puis une hypothèse sur le rôle des mains des médecins."],
-        ["Tests", "On vérifie chaque idée", "Chaque explication est testée ; le lavage des mains est imposé aux médecins."],
-        ["Résultats", "On note ce que l'on observe", "La mortalité baisse nettement après le lavage des mains."],
-        ["Conclusion", "On compare l'hypothèse et les résultats", "Les résultats confirment l'hypothèse sur le rôle des mains."]
-       ]}},
+      "Chez Semmelweis, on retrouve chaque étape. **Constat :** beaucoup de mères meurent de fièvre puerpérale après l'accouchement ; il se demande pourquoi. **Hypothèses :** plusieurs explications sont proposées, puis une hypothèse sur le rôle des mains des médecins. **Tests :** chaque explication est vérifiée ; le lavage des mains est imposé aux médecins. **Résultats :** la mortalité baisse nettement après le lavage des mains. **Conclusion :** les résultats confirment l'hypothèse sur le rôle des mains.",
       {aside: "À retenir", texte: "Un test peut **écarter** une idée ou la **confirmer**. Une hypothèse est une réponse possible, pas une certitude."}
      ]},
      {titre: "Prévoir les échanges de la cellule avec son milieu", blocs: [
       "**Une cellule vit dans un [[milieu]] avec lequel elle fait des [[échanges de matière|échange de matière]] : certaines substances entrent dans la cellule, d'autres en sortent.** La fiche de suivi du chapitre sert à prévoir ces échanges, puis à les comparer avec ce que montrent les TP.",
-      {table: {legende: "Les deux organismes étudiés dans le chapitre", entetes: ["Organisme", "Cellule", "Milieu de vie"],
-       lignes: [
-        ["Chlorelle", "*Chlorella vulgaris*, environ 5 µm", "Eaux douces (mares, étangs)"],
-        ["Levure", "*Saccharomyces cerevisiae*, environ 5 µm", "Surface des fruits mûrs, écorce des arbres"]
-       ]}}
+      "Deux organismes formés d'une seule cellule, d'environ 5 µm, servent d'exemples : la [[chlorelle|chlorelle]] (*Chlorella vulgaris*), qui vit dans les eaux douces (mares, étangs), et la [[levure|levure]] (*Saccharomyces cerevisiae*), qui vit à la surface des fruits mûrs et sur l'écorce des arbres."
      ]}
     ],
     recap: [
@@ -1105,6 +1100,93 @@ var NIVEAUX = [
     {n: 3, q: "Un élève dit : « Je suis sûr de mon hypothèse, pas besoin de la tester. » Pourquoi est-ce contraire à la démarche scientifique ?", o: ["Une hypothèse doit d'abord être fausse", "Un élève ne peut pas faire d'hypothèse", "Une idée n'est acceptée que si elle est testée", "On ne teste que les idées des enseignants"], r: 2, e: "Seuls les faits (observations, mesures, expériences) permettent d'accepter une idée."},
     {n: 3, q: "Après un TP, un élève voit que sa prévision était fausse. Que doit-il faire ?", o: ["Effacer sa prévision pour qu'on ne la voie pas", "Comparer sa prévision à ce que montre le TP", "Refaire le TP jusqu'à retrouver sa prévision", "Garder sa prévision, le TP s'est trompé"], r: 1, e: "Une prévision fausse n'est pas un échec : c'est en la comparant aux résultats qu'on corrige ses idées."},
     {n: 3, q: "Pourquoi une hypothèse doit-elle pouvoir être testée ?", o: ["Pour la rendre plus difficile à contredire", "Pour éviter d'avoir à faire des mesures", "Pour qu'elle devienne forcément vraie", "Pour pouvoir la confirmer ou l'écarter"], r: 3, e: "Sans test possible, on ne peut ni la confirmer ni l'écarter."}
+   ]
+  },
+  /* ================================================================ 2b */
+  {
+   id: "2b",
+   nouveau: true,
+   titre: "Les échanges entre la cellule et son milieu",
+   problematique: "Quels échanges de matière une chlorelle réalise-t-elle avec son milieu, et de quoi dépendent-ils ?",
+
+   activites: [
+    {
+     type: "TP", titre: "La démarche complète : de la question aux résultats",
+     resume: "<b>Pourquoi ce TP ?</b> En 2.a), chacun a prévu sur sa fiche de suivi les échanges de la chlorelle avec son milieu. Il fallait maintenant vérifier ces prévisions par une expérience, en suivant une démarche scientifique complète : on ne choisit pas soi-même le résultat, on le mesure.<br><br><b>Ce qu'on a fait, étape par étape.</b><br><b>1. Le problème.</b> On est parti de nos prévisions et on a posé le problème : quels échanges de matière une chlorelle réalise-t-elle avec son milieu, et de quoi dépendent-ils ? On a choisi une question testable : la lumière fait-elle varier ces échanges ?<br><b>2. L'hypothèse et les résultats attendus.</b> Chacun a écrit seul une hypothèse, puis ce que la sonde devrait montrer si elle est correcte.<br><b>3. Le matériel et le protocole.</b> Chaque groupe a choisi son matériel dans la liste du laboratoire et rédigé son protocole : un seul facteur change, la lumière, et tout le reste reste identique. Le professeur a ensuite préparé le matériel demandé.<br><b>4. La réalisation.</b> La semaine suivante, chaque groupe a monté son bioréacteur avec 40 mL de suspension de chlorelles et une sonde à dioxygène, réglé le logiciel, puis fait varier la lumière (obscurité, lumière, obscurité) pendant 20 minutes au plus, en notant à chaque phase si la concentration augmente, diminue ou reste stable.<br><b>5. Les résultats.</b> On a capturé la courbe de la concentration en dioxygène (voir l'activité suivante).<br><b>6. L'interprétation, la conclusion et le bilan.</b> On compare les résultats aux résultats attendus, on répond au problème de départ, puis on écrit le bilan (voir L'essentiel).<br><br><b>À quoi ça nous a servi.</b> À mener seul, de bout en bout, une démarche scientifique : poser une question, faire une hypothèse, concevoir un protocole, réaliser une mesure et exploiter un résultat."
+    },
+    {
+     type: "Résultats", titre: "Résultats du TP : concentration en O₂ en fonction du temps",
+     resume: "<b>Ce qu'on a obtenu.</b> L'ordinateur a enregistré la concentration en dioxygène (O₂) dissous dans la suspension de chlorelles, en mg/L, en fonction du temps, en minutes. Sur le graphique ci-dessous, les phases d'obscurité sont en gris et la phase de lumière en jaune.<br><br><b>Ce que l'on observe.</b> À l'obscurité, la concentration en O₂ diminue (d'environ 7,0 à 6,7 mg/L). Quand on allume la lumière, elle augmente nettement (d'environ 6,7 à 7,6 mg/L). Quand on éteint de nouveau la lumière, elle diminue de nouveau (d'environ 7,6 à 7,2 mg/L).",
+     figure: function(){ return courbeO2(); },
+     legendeFigure: "Enregistrement présenté en classe (valeurs approximatives lues sur la courbe)."
+    }
+   ],
+
+   essentiel: {
+    sections: [
+     {titre: "Le problème", blocs: [
+      "**Problème : quels échanges de matière une chlorelle réalise-t-elle avec son milieu, et de quoi dépendent-ils ?**",
+      "Pour y répondre, on part des prévisions de la fiche de suivi et on teste un facteur à la fois. Ici, on teste la lumière.",
+      "**Question testée : la lumière fait-elle varier les échanges entre la chlorelle et son milieu ?** C'est une [[question testable]] : on sait ce que l'on change (la lumière) et ce que l'on mesure (la concentration en dioxygène dissous dans l'eau)."
+     ]},
+     {titre: "L'hypothèse et les résultats attendus", blocs: [
+      "**Hypothèse : la lumière fait varier les échanges de matière de la chlorelle avec son milieu.** Une [[hypothèse]] est une réponse possible à la question, que l'on peut tester.",
+      "**Résultats attendus : si l'hypothèse est correcte, la concentration en dioxygène mesurée par la sonde n'est pas la même à l'obscurité et à la lumière : elle change quand on allume ou quand on éteint la lumière.** Si l'hypothèse est fausse, elle reste stable quelle que soit la lumière.",
+      {aside: "À ne pas confondre", texte: "L'hypothèse est écrite avant l'expérience : c'est une explication possible. Les [[résultats attendus]] disent ce que la sonde devrait montrer si cette explication est correcte."}
+     ]},
+     {titre: "Le matériel à demander", blocs: [
+      "**Matériel de base (fourni) :**",
+      {liste: ["un [[bioréacteur]] (petite cuve fermée) avec son barreau aimanté, posé sur un agitateur magnétique : il mélange la suspension pour que la mesure soit la même partout ;", "une [[sonde]] à dioxygène, reliée à l'ordinateur et au logiciel de mesure ;", "une seringue graduée ;", "40 mL de suspension de chlorelles ;", "de l'eau distillée de rinçage, avec une pipette et un bécher."]},
+      "**Matériel à demander pour faire varier la lumière :** une LED, qui éclaire le bioréacteur, ou un miroir, qui se place contre la cuve pour la mettre à l'abri de la lumière."
+     ]},
+     {titre: "Le protocole à suivre", blocs: [
+      "**Un [[protocole]] décrit précisément comment réaliser l'expérience, pour que n'importe quel groupe puisse la refaire.** Ici, un seul [[facteur]] change : la lumière. Tout le reste est identique : même suspension, même bioréacteur, même agitation.",
+      {sous: "Montage"},
+      {liste: ["Placer le barreau aimanté dans la cuve.", "Agiter doucement le flacon de chlorelles, prélever 40 mL avec la seringue graduée et les verser lentement dans le bioréacteur. Fermer avec le couvercle, sans forcer.", "Insérer délicatement la sonde à dioxygène et la brancher à l'ordinateur. Poser le bioréacteur sur l'agitateur, en vitesse moyenne.", "Appeler le professeur pour vérifier l'installation.", "Régler le logiciel : le temps en minutes en abscisse, la concentration en O₂ en mg/L en ordonnée."], ordonnee: true},
+      {sous: "Mesure (20 minutes au plus)"},
+      {liste: ["Lancer l'enregistrement.", "Obscurité (LED éteinte, ou miroir en place) : 0 à 5 min.", "Lumière (LED allumée, ou miroir retiré) : 5 à 15 min.", "Obscurité de nouveau : 15 à 20 min.", "À chaque phase, noter si la concentration en O₂ augmente, diminue ou reste stable. À 20 minutes, arrêter l'enregistrement et capturer la courbe.", "Rincer la sonde à l'eau distillée, vider le bioréacteur et ranger le poste."], ordonnee: true},
+      "Un témoin supplémentaire, un bioréacteur contenant seulement le milieu de culture sans chlorelles, permettrait de vérifier que les variations viennent bien des chlorelles. Il n'a pas été réalisé ici pour des raisons techniques."
+     ]}
+    ],
+    recap: [
+     {titre: "Bilan 2.b)", texte: "Les cellules végétales, comme la chlorelle, réalisent la [[photosynthèse]] dans leurs [[chloroplastes|chloroplaste]] (organites). Elles captent l'énergie lumineuse, fabriquent leur matière organique à partir de matière minérale (dioxyde de carbone, eau, sels minéraux) et rejettent du dioxygène. Ce sont des [[cellules autotrophes|cellule autotrophe]]."},
+     {texte: "Elles [[respirent|respiration]] aussi, à la lumière comme à l'obscurité. Ces réactions font partie du [[métabolisme]] de la cellule, qui dépend des conditions du milieu."}
+    ]
+   },
+
+   flashcards: [
+    ["Bioréacteur", "Petite cuve fermée où l'on place les cellules pour mesurer leurs échanges avec le milieu."],
+    ["Protocole", "Description précise des étapes d'une expérience, pour pouvoir la refaire."],
+    ["Résultats attendus", "Ce que l'on devrait observer si l'hypothèse est correcte."],
+    ["Facteur", "Condition que l'on fait varier pour tester son effet."],
+    ["Question testable", "Question à laquelle on peut répondre par une mesure ou une comparaison."],
+    ["Dioxygène", "Gaz noté O₂, présent dans l'air et dissous dans l'eau."],
+    ["Concentration", "Quantité de substance dissoute dans un volume de liquide, ici en mg/L."],
+    ["Sonde", "Capteur relié à l'ordinateur qui mesure une grandeur, ici un gaz dissous."],
+    ["Photosynthèse", "Réactions qui, à la lumière, fabriquent de la matière organique à partir de matière minérale et rejettent du dioxygène."],
+    ["Chloroplaste", "Organite des cellules végétales où a lieu la photosynthèse."],
+    ["Cellule autotrophe", "Cellule qui fabrique sa matière organique à partir de matière minérale."],
+    ["Respiration", "Réactions qui utilisent du dioxygène ; elles ont lieu à la lumière comme à l'obscurité."],
+    ["Métabolisme", "Ensemble des réactions chimiques d'une cellule ; il dépend des conditions du milieu."]
+   ],
+
+   qcm: [
+    {n: 1, q: "Que mesure la sonde à dioxygène ?", o: ["La température de la suspension", "Le nombre de chlorelles présentes", "La concentration en dioxygène dissous", "La vitesse de rotation du barreau"], r: 2, e: "Elle mesure en continu le dioxygène dissous dans l'eau."},
+    {n: 1, q: "Le facteur testé dans le TP est :", o: ["la lumière", "la température", "la quantité de chlorelles", "la durée de l'agitation"], r: 0, e: "On fait varier la lumière ; tout le reste est identique."},
+    {n: 1, q: "Où les cellules végétales réalisent-elles la photosynthèse ?", o: ["dans le noyau", "dans la membrane", "dans leurs chloroplastes", "dans la paroi"], r: 2, e: "La photosynthèse a lieu dans les chloroplastes, des organites des cellules végétales."},
+    {n: 1, q: "Dans quel ordre la lumière est-elle modifiée pendant la mesure ?", o: ["lumière, obscurité, lumière", "lumière puis obscurité seulement", "obscurité puis lumière seulement", "obscurité, lumière, obscurité"], r: 3, e: "Obscurité, puis lumière, puis de nouveau obscurité."},
+    {n: 2, q: "Laquelle de ces questions est testable avec le matériel du laboratoire ?", o: ["Les chlorelles sont-elles contentes dans le bioréacteur ?", "La quantité de dioxygène mesurée change-t-elle quand on change la lumière ?", "Les chlorelles préfèrent-elles les mares ou les étangs ?", "Une chlorelle est-elle plus utile qu'une levure ?"], r: 1, e: "On sait ce que l'on change (la lumière) et ce que l'on mesure (le dioxygène)."},
+    {n: 2, q: "Les résultats attendus indiquent :", o: ["le nom du matériel utilisé", "la conclusion de l'expérience", "le temps de préparation", "la grandeur mesurée et son sens de variation"], r: 3, e: "On dit ce que la sonde devrait montrer (augmenter, diminuer, rester stable) si l'hypothèse est correcte."},
+    {n: 2, q: "Si l'hypothèse « la lumière fait varier les échanges » est fausse, que devrait-on mesurer ?", o: ["Une concentration en O₂ qui augmente à l'obscurité", "Une concentration en O₂ qui change à chaque phase", "Une concentration en O₂ nulle dès le départ", "Une concentration en O₂ stable quelle que soit la lumière"], r: 3, e: "Si la lumière n'avait aucun effet, la mesure ne changerait pas quand on allume ou éteint la lumière."},
+    {n: 2, q: "Pendant la première phase d'obscurité, la concentration en dioxygène :", o: ["augmente", "reste parfaitement stable", "diminue", "oscille sans tendance"], r: 2, e: "Elle passe d'environ 7,0 à 6,7 mg/L."},
+    {n: 2, q: "Quand on allume la lumière, la concentration en dioxygène :", o: ["diminue", "augmente", "ne varie pas du tout", "devient nulle"], r: 1, e: "Elle augmente nettement, d'environ 6,7 à 7,6 mg/L."},
+    {n: 2, q: "Une cellule autotrophe fabrique sa matière organique à partir :", o: ["de dioxygène uniquement", "de matière minérale", "de sucres déjà prêts dans le milieu", "de cellules d'autres espèces"], r: 1, e: "Elle utilise de la matière minérale : dioxyde de carbone, eau et sels minéraux."},
+    {n: 2, q: "Quelle substance la photosynthèse rejette-t-elle ?", o: ["du dioxyde de carbone", "de l'eau", "du glucose", "du dioxygène"], r: 3, e: "Les cellules qui réalisent la photosynthèse rejettent du dioxygène."},
+    {n: 3, q: "Dans le protocole d'un groupe, deux conditions changent à la fois. Quel est le problème ?", o: ["Le matériel coûtera plus cher", "L'expérience sera trop courte", "On ne saura pas quel changement explique le résultat", "La sonde risque de se dérégler"], r: 2, e: "Il faut qu'une seule chose change pour pouvoir relier le résultat à une cause."},
+    {n: 3, q: "Un protocole n'a pas de témoin. Que ne pourra-t-on pas savoir ?", o: ["Quelle sonde utiliser", "Si le résultat vient bien de ce qu'on a changé", "Combien de temps dure la mesure", "Qui fait quoi dans le groupe"], r: 1, e: "Sans situation de comparaison, on ne peut pas attribuer le résultat au facteur testé."},
+    {n: 3, q: "Une chlorelle respire :", o: ["seulement à la lumière", "à la lumière comme à l'obscurité", "seulement à l'obscurité", "uniquement quand elle manque d'eau"], r: 1, e: "Elle respire à la lumière comme à l'obscurité."},
+    {n: 3, q: "Le métabolisme d'une cellule dépend :", o: ["uniquement de sa taille", "de la couleur du flacon", "des conditions du milieu", "du nombre de cellules voisines"], r: 2, e: "Le métabolisme est l'ensemble des réactions de la cellule ; il dépend des conditions du milieu."},
+    {n: 3, q: "Une mesure passe de 7,0 à 6,7 mg/L pendant l'obscurité. Comment décrire ce résultat ?", o: ["Elle augmente d'environ 0,3 mg/L", "Elle reste stable à 7,0 mg/L", "Elle double pendant cette phase", "Elle diminue d'environ 0,3 mg/L"], r: 3, e: "7,0 − 6,7 = 0,3 : la concentration diminue d'environ 0,3 mg/L."}
    ]
   }
   ]
@@ -1172,12 +1254,33 @@ Object.keys(GLOSSAIRE).forEach(function(k){ if (!GLOSS[norm(k)]) GLOSS[norm(k)] 
 /* Relie chaque terme aux parties dont le cours l'utilise */
 NIVEAUX.forEach(function(n){ allParties(n).forEach(function(x){
   var e = x.p.essentiel, txt = [recapText(e.recap)].concat(e.intro && e.intro.texte || []);
-  e.sections.filter(visible).forEach(function(s){ s.blocs.forEach(function(b){ if (typeof b === 'string') txt.push(b); else if (b.texte) txt.push(b.texte); }); });
+  e.sections.filter(visible).forEach(function(s){ s.blocs.forEach(function(b){ if (typeof b === 'string') txt.push(b); else if (b.texte) txt.push(b.texte); else if (b.liste) txt.push(b.liste.join(' ')); }); });
   txt.join(' ').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function(_, a, b){ addPart(norm(b || a), x); return ''; });
 }); });
 /* Le glossaire ne garde que les mots utilisés dans les parties visibles */
 Object.keys(GLOSS).forEach(function(k){ if (!GLOSS[k].parts.length) delete GLOSS[k]; });
 
+/* Graphique de la concentration en O2 en fonction du temps (TP chlorelles) */
+function courbeO2(){
+  var pts = [[0,7.00],[.4,6.96],[.8,6.90],[1.2,6.86],[1.6,6.82],[2,6.79],[2.4,6.76],[2.8,6.72],[3,6.70],
+    [3.2,6.78],[3.4,6.88],[3.6,7.00],[3.8,7.10],[4,7.16],[4.3,7.24],[4.6,7.31],[5,7.38],[5.5,7.45],[6,7.50],[6.5,7.54],[7,7.57],[7.5,7.57],[8,7.58],
+    [8.2,7.54],[8.6,7.47],[9,7.42],[9.4,7.38],[9.8,7.33],[10.2,7.30],[10.6,7.26],[11,7.23]];
+  var L = 66, R = 14, T = 22, B = 58, W = 560, H = 340, pw = W - L - R, ph = H - T - B, tmax = 11, ymin = 6.4, ymax = 7.8;
+  function X(t){ return (L + t / tmax * pw).toFixed(1); }
+  function Y(v){ return (T + (ymax - v) / (ymax - ymin) * ph).toFixed(1); }
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Graphique : concentration en dioxygène (mg/L) en fonction du temps (min). Elle diminue à l\'obscurité de 0 à 3 minutes, augmente à la lumière de 3 à 8 minutes, puis diminue de nouveau à l\'obscurité de 8 à 11 minutes." font-family="inherit" font-size="14" fill="currentColor">';
+  s += '<rect x="' + X(0) + '" y="' + T + '" width="' + (X(3) - X(0)).toFixed(1) + '" height="' + ph + '" fill="rgba(128,128,128,.2)"/>';
+  s += '<rect x="' + X(3) + '" y="' + T + '" width="' + (X(8) - X(3)).toFixed(1) + '" height="' + ph + '" fill="rgba(255,196,0,.25)"/>';
+  s += '<rect x="' + X(8) + '" y="' + T + '" width="' + (X(11) - X(8)).toFixed(1) + '" height="' + ph + '" fill="rgba(128,128,128,.2)"/>';
+  for (var v = 6.4; v <= 7.81; v += .2){ s += '<line x1="' + L + '" x2="' + (L + pw) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="currentColor" stroke-opacity=".15"/><text x="' + (L - 8) + '" y="' + (+Y(v) + 5) + '" text-anchor="end">' + v.toFixed(1).replace('.', ',') + '</text>'; }
+  for (var m = 0; m <= 11; m += 1){ s += '<line x1="' + X(m) + '" x2="' + X(m) + '" y1="' + (T + ph) + '" y2="' + (T + ph + 5) + '" stroke="currentColor"/><text x="' + X(m) + '" y="' + (T + ph + 22) + '" text-anchor="middle">' + m + '</text>'; }
+  s += '<text x="' + (+X(1.5)).toFixed(1) + '" y="' + (T + 18) + '" text-anchor="middle" opacity=".75">Obscurité</text><text x="' + (+X(5.5)).toFixed(1) + '" y="' + (T + 18) + '" text-anchor="middle" opacity=".85">Lumière</text><text x="' + (+X(9.5)).toFixed(1) + '" y="' + (T + 18) + '" text-anchor="middle" opacity=".75">Obscurité</text>';
+  s += '<line x1="' + L + '" x2="' + (L + pw) + '" y1="' + (T + ph) + '" y2="' + (T + ph) + '" stroke="currentColor" stroke-width="1.5"/><line x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="currentColor" stroke-width="1.5"/>';
+  s += '<polyline fill="none" stroke="#3b5bdb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="' + pts.map(function(p){ return X(p[0]) + ',' + Y(p[1]); }).join(' ') + '"/>';
+  s += '<text x="' + (L + pw / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-weight="600">Temps (min)</text>';
+  s += '<text transform="translate(16 ' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle" font-weight="600">Concentration en O₂ (mg/L)</text></svg>';
+  return s;
+}
 /* Mise en forme : **gras**, *italique*, [[terme]] */
 function rich(s){
   return String(s)
@@ -1438,6 +1541,8 @@ function renderEssentiel(tab, p){
     s.blocs.forEach(function(b){
       if (typeof b === 'string') h += '<p>' + rich(b) + '</p>';
       else if (b.table) h += tableHtml(b.table);
+      else if (b.liste) h += '<' + (b.ordonnee ? 'ol' : 'ul') + ' class="lst">' + b.liste.map(function(x){ return '<li>' + rich(x) + '</li>'; }).join('') + '</' + (b.ordonnee ? 'ol' : 'ul') + '>';
+      else if (b.sous) h += '<h3 class="sous">' + esc(b.sous) + '</h3>';
       else if (b.aside) h += '<div class="aside"><span class="lab">' + esc(b.aside) + '</span><p>' + rich(b.texte) + '</p></div>';
     });
     h += '</section>';
@@ -1460,6 +1565,7 @@ function renderActivites(tab, p){
   p.activites.filter(visible).forEach(function(a, i){
     h += '<div class="acc" id="acc' + i + '"><button class="acc-head" data-acc="' + i + '"><span class="t"><span class="type">' + esc(a.type) + '</span><span class="name">' + esc(a.titre) + '</span></span><span class="chev"></span></button>'
       + '<div class="fold"><div><div class="acc-body"><p class="summary">' + a.resume + '</p>'
+      + (a.figure ? '<figure class="fig">' + (typeof a.figure === 'function' ? a.figure() : a.figure) + (a.legendeFigure ? '<figcaption>' + esc(a.legendeFigure) + '</figcaption>' : '') + '</figure>' : '')
       + (a.conclusion ? '<div class="aside"><span class="lab">' + esc(a.conclusionTitre || 'Conclusion') + '</span><p>' + rich(a.conclusion) + '</p></div>' : '');
     if (a.lien && a.lien.url) h += '<a class="ext" href="' + esc(a.lien.url) + '" target="_blank" rel="noopener">' + esc(a.lien.texte) + ' ↗</a>';
     if (AFFICHER_CORRECTIONS && a.correction && a.correction.length){
