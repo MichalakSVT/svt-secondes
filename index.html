@@ -1780,7 +1780,7 @@ var NIVEAUX = [
      ],
      etapes: [
       ["Ce que montrent les TP : la chlorelle (partie 2b)", "À la lumière, la chlorelle absorbe du dioxyde de carbone et rejette du dioxygène : c'est la photosynthèse. À la lumière comme à l'obscurité, elle absorbe aussi du dioxygène et rejette du dioxyde de carbone : c'est la respiration."],
-      ["Ce que montrent les TP : la levure (partie 2d)", "La levure prélève de la matière organique (le glucose). Avec du dioxygène, elle l'absorbe et rejette du dioxyde de carbone : c'est la respiration. Sans utiliser de dioxygène, elle rejette du dioxyde de carbone et de l'éthanol : c'est la fermentation."]
+      ["Ce que montrent les TP : la levure (partie 2d)", "La levure prélève de la matière organique (le glucose). Avec du dioxygène, elle l'absorbe et rejette du dioxyde de carbone : c'est la respiration. Sans utiliser de dioxygène, elle rejette du dioxyde de carbone et de l'éthanol : c'est la fermentation.", "des:2026-12-01T11:00:00"]
      ]
     }
    ],
@@ -2068,6 +2068,7 @@ var NIVEAUX = [
   /* ================================================================ 2d */
   {
    id: "2d",
+   des: "2026-12-01T11:00:00", /* partie cachée jusqu'au 1er décembre 2026 à 11 h 00 (heure de l'appareil) */
    titre: "Un autre exemple de métabolisme",
    problematique: "Pourquoi les levures du monde à l'envers n'ont-elles pas le même métabolisme que celles du monde réel ?",
 
@@ -3216,8 +3217,8 @@ function renderActivitesV2(tab, p){
     if (a.retenir && a.retenir.length) h += '<section class="ab ab-ret"><h3 class="ab-h">À retenir</h3><div class="ab-b">' + a.retenir.map(function(t){ return '<p>' + rich(t) + '</p>'; }).join('') + '</div></section>';
     if (AFFICHER_CORRECTIONS && a.etapes && a.etapes.length){
       h += '<section class="ab ab-corr act2-corr"><button type="button" class="ab-h ab-tog" data-corr="' + i + '"><span>Correction</span><span class="ab-tl">Afficher</span><span class="chev"></span></button><div class="fold"><div><div class="ab-b"><ol class="steps">';
-      a.etapes.forEach(function(e, k){
-        h += '<li><div class="st-h"><span class="st-n">' + (k + 1) + '</span><span>' + rich(e[0]) + '</span></div><div class="st-b">' + (e[1] ? '<p>' + rich(e[1]) + '</p>' : '') + (e[2] ? tableHtml(e[2]) : '') + '</div></li>';
+      a.etapes.filter(visible).forEach(function(e, k){
+        h += '<li><div class="st-h"><span class="st-n">' + (k + 1) + '</span><span>' + rich(e[0]) + '</span></div><div class="st-b">' + (e[1] ? '<p>' + rich(e[1]) + '</p>' : '') + (e[2] && typeof e[2] === 'object' ? tableHtml(e[2]) : '') + '</div></li>';
       });
       h += '</ol>' + (a.suite ? '<div class="ab-suite"><span>Une question reste à résoudre</span><p>' + rich(a.suite) + '</p></div>' : '') + '</div></div></div></section>';
     }
@@ -4174,7 +4175,7 @@ function renderHypothese(m, list, idx){
   var h = '<div class="view mf"><header class="mf-head"><span class="fr-tag">' + esc(m.etape) + '</span><h1>' + esc(m.titre) + '</h1><p class="mf-lead">Un exemple de démarche scientifique, étape par étape. <mark class="hl-v">En jaune</mark> : ce que je fais. <mark class="hl-e">En vert</mark> : ce que j\'écris.</p></header>';
   h += '<ol class="m-flow">' + F.etapes.map(function(e){ return '<li><span class="mfl-t">' + esc(e.titre) + '</span><span class="mfl-d">' + hfmt(e.texte) + (e.note ? '<span class="mfl-n">' + hfmt(e.note) + '</span>' : '') + '</span></li>'; }).join('') + '</ol>';
   h += '<div class="m-out"><p>' + hfmt(F.bilan) + '</p><p>' + hfmt(F.boucle) + '</p></div>';
-  h += '<p class="m-ou">Où l\'utiliser ? En 2.b (chlorelles), 2.c (banane) et 2.d (levures du monde à l\'envers).</p>';
+  h += '<p class="m-ou">Où l\'utiliser ? Dans chaque TP : par exemple en 2.b (chlorelles) et en 2.c (banane).</p>';
   h += '<nav class="mf-nav"><button class="btn" id="mList">← Toutes les fiches</button>' + (nx ? '<button class="btn" id="mNext">' + esc(nx.titre) + ' →</button>' : '') + '</nav></div>';
   app.innerHTML = h;
   $('mList').onclick = function(){ go('methodes'); };
